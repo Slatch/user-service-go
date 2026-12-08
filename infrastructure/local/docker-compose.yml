@@ -48,6 +48,14 @@ services:
       GOCACHE: /go/cache
       GOFLAGS: -buildvcs=false
       CGO_ENABLED: "0"
+  
+  migrate:
+    image: migrate/migrate:v4.20.1
+    profiles: ["tools"]
+    volumes:
+      - ../../db/migrations:/migrations
+    networks:
+      - user_service_net
 
 volumes:
   user-service-mysql:
