@@ -1,6 +1,7 @@
 # First setup.
 
-1. Create user:
-```bash
-docker exec -it user_service_db bash
+```shell
+make setup
 ```
+
+After this review .env file and fill it with actual values.
