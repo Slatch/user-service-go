@@ -1,6 +1,7 @@
 COMPOSE = docker compose -f infrastructure/local/docker-compose.yml --env-file infrastructure/local/.env
+GO = $(COMPOSE) run --rm --no-deps -u $(shell id -u):$(shell id -g) tools go
 
-.PHONY: setup build up down logs bash
+.PHONY: setup build up down restart logs bash go-get tidy
 
 setup:
 	cp infrastructure/local/.env.example infrastructure/local/.env
@@ -16,8 +17,20 @@ up:
 down:
 	$(COMPOSE) down
 
+restart:
+	make down
+	make build
+	make up
+
 logs:
 	$(COMPOSE) logs -f
 
 bash:
 	$(COMPOSE) exec -it app sh
+
+go-get:
+	$(GO) get $(p)
+	$(GO) mod tidy
+
+tidy:
+	$(GO) mod tidy

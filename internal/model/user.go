@@ -1,17 +1,14 @@
-package models
+package model
 
 import (
 	"time"
-	"github.com/gin-gonic/gin"
-	"net/http"
 )
 
 type User struct {
-	ID       uint8    `json:"id"`
+	ID       uint32    `json:"id"`
 	Uuid     string    `json:"uuid"`
 	CreatedAt time.Time `json:"created_at"`
 }
-
 
 var users = []User{
     {ID: 1, Uuid: "d1f76e71-9800-432c-8529-1bb3ae2a019e", CreatedAt: time.Now()},
@@ -19,7 +16,7 @@ var users = []User{
     {ID: 3, Uuid: "7d534484-c979-4dcd-945e-f072ca0af429", CreatedAt: time.Now()},
 }
 
-// getUsers responds with the list of all users as JSON.
-func getUsers(c *gin.Context) {
-    c.IndentedJSON(http.StatusOK, users)
+// GetUsers responds with the list of all users as JSON.
+func GetUsers() []User {
+	return users
 }
