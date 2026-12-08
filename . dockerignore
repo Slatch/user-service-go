@@ -1,0 +1,4 @@
+.git
+.gitignore
+infrastructure/local/.env
+Makefile

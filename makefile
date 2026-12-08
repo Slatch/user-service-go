@@ -1,19 +1,23 @@
+COMPOSE = docker compose -f infrastructure/local/docker-compose.yml --env-file infrastructure/local/.env
+
+.PHONY: setup build up down logs bash
+
 setup:
-	cp .env.example .env
-	@echo "Environment variables copied from .env.example to .env. Please review and update the .env file as needed."
+	cp infrastructure/local/.env.example infrastructure/local/.env
+	@echo "Environment variables copied from `infrastructure/local/.env.example` to `infrastructure/local/.env`. Please review and update the .env file as needed."
 
 build:
-	docker compose build
+	$(COMPOSE) build
 
 up:
-	docker compose up -d
+	$(COMPOSE) up -d
 	@echo "Service is up and running. Health check endpoint: http://localhost:8080/health"
 
 down:
-	docker compose down
+	$(COMPOSE) down
 
 logs:
-	docker compose logs app
+	$(COMPOSE) logs -f
 
 bash:
-	docker compose exec -it app sh
+	$(COMPOSE) exec -it app sh
