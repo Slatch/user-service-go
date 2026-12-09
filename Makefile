@@ -27,6 +27,12 @@ restart:
 	make build
 	make up
 
+rebuild:
+	$(COMPOSE) up -d --build --no-deps app
+
+watch:
+	$(COMPOSE) watch
+
 logs:
 	$(COMPOSE) logs -f
 
@@ -44,6 +50,13 @@ tidy:
 	$(GO) mod tidy
 ### <<< go-specific commands
 
+### go-utils >>>
+fmt:
+	$(GO) fmt ./...
+
+vet:
+	$(GO) vet ./...
+### <<< go-utils
 
 ### database >>>
 migrate-create:
