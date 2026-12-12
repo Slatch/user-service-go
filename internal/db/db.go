@@ -12,7 +12,6 @@ import (
 )
 
 func Connect(cfg *config.DbConfig) (*sql.DB, error) {
-
 	c := mysql.NewConfig()
 	c.User, c.Passwd = cfg.User, cfg.Password
 	c.Net = "tcp"
@@ -26,8 +25,11 @@ func Connect(cfg *config.DbConfig) (*sql.DB, error) {
 	if err != nil {
 		return nil, err
 	}
+
 	conn.SetMaxOpenConns(10)
+	conn.SetMaxIdleConns(10)
 	conn.SetConnMaxLifetime(5 * time.Minute)
+	conn.SetConnMaxIdleTime(5 * time.Minute)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()

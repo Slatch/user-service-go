@@ -1,4 +1,4 @@
-include infrastructure/local/.env
+-include infrastructure/local/.env
 
 COMPOSE = docker compose -f infrastructure/local/docker-compose.yml --env-file infrastructure/local/.env
 MIGRATE = $(COMPOSE) run --rm migrate
@@ -10,7 +10,7 @@ DB_URL = mysql://$(DB_USER):$(DB_PASSWORD)@tcp($(DB_HOST):$(DB_PORT))/$(DB_NAME)
 ### service >>>
 setup:
 	cp infrastructure/local/.env.example infrastructure/local/.env
-	@echo "Environment variables copied from `infrastructure/local/.env.example` to `infrastructure/local/.env`. Please review and update the .env file as needed."
+	@echo "Environment variables copied from 'infrastructure/local/.env.example' to 'infrastructure/local/.env'. Please review and update the .env file as needed."
 
 build:
 	$(COMPOSE) build
@@ -23,9 +23,9 @@ down:
 	$(COMPOSE) down
 
 restart:
-	make down
-	make build
-	make up
+	$(MAKE) down
+	$(MAKE) build
+	$(MAKE) up
 
 rebuild:
 	$(COMPOSE) up -d --build --no-deps app

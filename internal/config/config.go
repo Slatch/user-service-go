@@ -44,18 +44,9 @@ func getEnv(key, fallback string) string {
 }
 
 func getDbConfig() (*DbConfig, error) {
-	keys := []string{"DB_USER", "DB_PASSWORD", "DB_HOST", "DB_PORT", "DB_NAME"}
-	missingKeys := make([]string, 0, len(keys))
-	for _, key := range keys {
-		_, ok := os.LookupEnv(key)
-		if !ok {
-			missingKeys = append(missingKeys, key)
-		}
-	}
-
-	l := len(missingKeys)
-	if l > 0 {
-		return nil, fmt.Errorf("missing env: %s", strings.Join(missingKeys, ", "))
+	err := checkKeys()
+	if err != nil {
+		return nil, err
 	}
 
 	return &DbConfig{
@@ -65,4 +56,23 @@ func getDbConfig() (*DbConfig, error) {
 		Port:     os.Getenv("DB_PORT"),
 		Name:     os.Getenv("DB_NAME"),
 	}, nil
+}
+
+func checkKeys() error {
+	keys := []string{"DB_USER", "DB_PASSWORD", "DB_HOST", "DB_PORT", "DB_NAME"}
+	missingKeys := make([]string, 0, len(keys))
+	for _, key := range keys {
+		v, ok := os.LookupEnv(key)
+		if !ok || v == "" {
+			missingKeys = append(missingKeys, key)
+			continue
+		}
+	}
+
+	l := len(missingKeys)
+	if l > 0 {
+		return fmt.Errorf("missing env: %s", strings.Join(missingKeys, ", "))
+	}
+
+	return nil
 }

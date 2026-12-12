@@ -7,7 +7,12 @@ import (
 )
 
 type User struct {
-	ID        uint64    `json:"id"`
+	ID        uint64
+	UUID      uuid.UUID
+	CreatedAt time.Time
+}
+
+type UserResponse struct {
 	UUID      uuid.UUID `json:"uuid"`
 	CreatedAt time.Time `json:"created_at"`
 }
